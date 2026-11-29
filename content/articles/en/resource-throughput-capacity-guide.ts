@@ -9,13 +9,13 @@ export const resourceThroughputCapacityGuideArticleEn = {
   versionNotice: 'Recipe and transport values are calculations from the Planner’s bundled 1.1.x data. They are not measurements of current in-game throughput or blockage behavior. Record your game version and equipment display, then verify the installed layout.',
   sections: [
     { heading: 'Put each constraint in one balance', paragraphs: [
-      'If multiple lines consume the same input, add their requirements and keep the total at or below the supply that actually reaches them. The general form is Σ (input per machine × operating machines) ≤ delivered supply. Treat supply as what reaches the consumer after miners, upstream production, and belt splits, not as a node or pipe’s nominal rating.',
-      'For example, let A AI Limiter machines and H High-Speed Connector machines use quickwire at 20A and 56H per minute in the bundled 1.1.x recipes. If available shared supply is hypothetically 500/min, then 20A + 56H ≤ 500. With A=4, 420/min remains, so H can be at most 7 whole machines. Add every other consumer to the same equation. The 500/min supply is an illustrative assumption, not an in-game measurement.',
-    ], tables: [{ caption: 'Shared-input worksheet', headers: ['Consumer', 'Per machine', 'Count', 'Total'], rows: [
-      ['AI Limiters', '20 quickwire/min (1.1.x example)', 'A', '20A'],
-      ['High-Speed Connectors', '56 quickwire/min (1.1.x example)', 'H', '56H'],
-      ['Other uses', 'Actual input rate', 'Machines', 'rate × count'],
-      ['Supply limit', 'Delivered rate', '—', 'must cover all rows'],
+      'When several lines share an input, add their consumption and keep the total at or below the supply that actually reaches them: total consumption ≤ delivered supply. Use the amount that reaches the consumer after miners, upstream production, and belt splits, not a node’s or pipe’s nominal rating.',
+      'In the Planner’s bundled 1.1.x standard recipes at 100% clock, one AI Limiter Assembler consumes 20 Quickwire every 12 seconds, or 100/min. One High-Speed Connector Manufacturer consumes 56 every 16 seconds, or 210/min. Let A and H be the respective machine counts. With a hypothetical shared supply of 500/min, 100A + 210H ≤ 500. At A=4, 100/min remains, which supports zero additional High-Speed Connector machines. In a mixed example with A=2 and H=1, consumption is 410/min and 90/min remains. The 500/min supply is an illustrative assumption, not an in-game measurement.',
+    ], tables: [{ caption: 'Shared-input worksheet (1.1.x standard recipes at 100% clock)', headers: ['Consumer', 'Quickwire per machine', 'Count', 'Total consumption'], rows: [
+      ['AI Limiter', '100/min', 'A', '100A/min'],
+      ['High-Speed Connector', '210/min', 'H', '210H/min'],
+      ['Other uses', 'Actual total', '—', 'O/min'],
+      ['Assumed shared supply', '500/min', '—', 'total use: 100A + 210H + O ≤ 500/min'],
     ]}] },
     { heading: 'Work backward from upstream recipes to belt capacity', paragraphs: [
       'A Heavy Modular Frame example needs 240 screws/min in the bundled 1.1.x data. Compare that requirement with the belt’s displayed rating. If you assume a Mk.3 belt rated for 270/min, the nominal margin is 30/min. Subtract other consumers on that line. Meeting the nominal figure does not mean the layout has been throughput-tested.',
